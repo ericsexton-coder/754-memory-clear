@@ -131,7 +131,10 @@
             if (willComplete) {
                 if (allComplete) {
                     showGif();
-                    setTimeout(hideGif, 5000);
+                    // Auto-reset after 5 seconds
+                    setTimeout(() => {
+                        resetList(true); // Pass true to skip confirmation
+                    }, 5000);
                 } else if (index < items.length - 1) {
                     // Auto-scroll logic
                     setTimeout(() => {
@@ -145,8 +148,9 @@
             }
         }
 
-        function resetList() {
-            if (window.confirm('Reset all progress?')) {
+        // Modified to accept a forceReset parameter
+        function resetList(forceReset = false) {
+            if (forceReset || window.confirm('Reset all progress?')) {
                 items = items.map(item => ({ ...item, completed: false }));
                 saveState();
                 render();
@@ -247,3 +251,4 @@
     </script>
 </body>
 </html>
+
